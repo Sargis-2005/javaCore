@@ -1,0 +1,10 @@
+package homework.employee1;
+
+public enum Department{
+    ENGINEERING,
+    HR,
+    SALES,
+    MARKETING,
+    FINANCE,
+    SUPPORT;
+}
