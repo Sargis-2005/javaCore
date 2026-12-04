@@ -7,7 +7,8 @@ import java.io.IOException;
 public class FileAnalyzer {
     public String readFile(String path) throws IOException {
         String content = "";
-        try (BufferedReader bw = new BufferedReader(new FileReader("C:\\Users\\User\\IdeaProjects\\javaCore\\src\\homework\\analyzer\\check.txt"))) {
+        try (BufferedReader bw = new BufferedReader(new FileReader("C:\\Users\\User\\IdeaProjects\\javaCore\\" +
+                "src\\homework\\analyzer\\check.txt"))) {
             String line;
             while ((line = bw.readLine()) != null) {
                 content += line + "\n";
@@ -20,7 +21,8 @@ public class FileAnalyzer {
     }
 
     public int countWords(String path) throws IOException {
-        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\src\\homework\\analyzer\\check.txt");
+        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\" +
+                "src\\homework\\analyzer\\check.txt");
         if (text == null || text.isEmpty()) {
             return 0;
         }
@@ -30,7 +32,8 @@ public class FileAnalyzer {
     }
 
     public int countSymbol(String path) throws IOException {
-        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\src\\homework\\analyzer\\check.txt");
+        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\" +
+                "src\\homework\\analyzer\\check.txt");
         if (text == null || text.isEmpty()) {
             return -1;
         }
@@ -42,7 +45,8 @@ public class FileAnalyzer {
     }
 
     public int countLines(String path) throws IOException {
-        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\src\\homework\\analyzer\\check.txt");
+        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\" +
+                "src\\homework\\analyzer\\check.txt");
         if (text == null || text.isEmpty()) {
             return -1;
         }
@@ -52,7 +56,8 @@ public class FileAnalyzer {
 
     public int countWordOccurrences(String path, String word) throws IOException {
         int count = 0;
-        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\src\\homework\\analyzer\\check.txt");
+        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\" +
+                "src\\homework\\analyzer\\check.txt");
         String[] words = text.split("\\s+");
         for (String s : words) {
             if (word.equalsIgnoreCase(s)) {
@@ -63,7 +68,8 @@ public class FileAnalyzer {
         return count;
     }
     public String findLongestWord(String path) throws IOException{
-        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\src\\homework\\analyzer\\check.txt");
+        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\" +
+                "src\\homework\\analyzer\\check.txt");
         String[] words = text.split("\\s+");
         String longestWord = "";
         for (String word : words) {
@@ -76,7 +82,8 @@ public class FileAnalyzer {
     }
     public int countCharacter(String path, char c) throws IOException{
         int count = 0;
-        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\src\\homework\\analyzer\\check.txt");
+        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\" +
+                "src\\homework\\analyzer\\check.txt");
         if (text==null || text.isEmpty()){
             return -1;
         }
@@ -90,11 +97,12 @@ public class FileAnalyzer {
     }
     public String findLongestLine(String path) throws IOException{
         String londestLine = "";
-        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\src\\homework\\analyzer\\check.txt");
+        String text = readFile("C:\\Users\\User\\IdeaProjects\\javaCore\\" +
+                "src\\homework\\analyzer\\check.txt");
         if (text==null||text.isEmpty()){
             return null;
         }
-        String[] line = text.split("\\n");
+        String[] line = text.split("\\r?\\n");
         for (String s : line) {
             if (s.length()>londestLine.length()){
                 londestLine = s;
